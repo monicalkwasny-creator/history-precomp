@@ -197,7 +197,7 @@ button.tk:hover{background:var(--yellow-bg)}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}.toast{animation:none}.fc{transition:none}.pin::after{animation:none}}
 @media (max-width:420px){.hero h1{font-size:1.7rem}.actions{gap:8px}.actions .bigbtn{padding:10px 12px}.actions .bigbtn.quick{padding:12px 14px}}
-</style>
+.demo-tag{display:inline-block;margin-top:8px;background:var(--yellow-line);color:#26241E;font-weight:800;font-size:.8rem;padding:4px 10px;border-radius:99px}</style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -1116,8 +1116,9 @@ const KEYWORDS = [
 const app = document.getElementById('app');
 const KEY = 'precomp-history-v1';
 let S = {p:{}, best:{}, sound:true, bestStreak:0};
-try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const DEMO = new URLSearchParams(location.search).has('demo');
+if (!DEMO) try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+function save(){ if (DEMO) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
 const YES = ['W answer.', 'No cap, that\'s right.', 'You cooked. 🔥', 'Big brain move. 🧠', '+100 aura.', 'Certified W.', 'Lowkey genius.', 'Main character energy.', 'Easy dub.', 'Sheesh. Correct.', 'GOATed answer. 🐐', 'Straight facts.', 'Pharaoh-level answer. 👑', 'Big brain, ancient edition. 🧠'];
 const NOPE = ['Not the move, chief.', 'L, but a learnable L.', 'Minus 10 aura. Earn it back.', 'Plot twist: nope.', 'Bro got cooked by history. 💀', 'So close. Not it though.', 'That\'s a fumble.', 'Nah. You\'ll get the next one.'];
@@ -1186,7 +1187,7 @@ function home(){
   app.innerHTML = `
   <div class="hero">
     <div class="hero-top">
-      <div><h1>History Pre&#8209;Comp Study</h1></div>
+      <div><h1>History Pre&#8209;Comp Study</h1>${DEMO ? '<span class="demo-tag">🧪 Demo mode: nothing saves</span>' : ''}</div>
       <button class="iconbtn snd" id="snd" aria-label="${S.sound ? 'Sound is on. Tap to mute' : 'Sound is off. Tap to turn on'}" title="${S.sound ? 'Sound on' : 'Muted'}">${S.sound ? '🔊' : '🔇'}</button>
     </div>
     <div class="statrow">
